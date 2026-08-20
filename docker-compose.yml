@@ -1,0 +1,24 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=${DOMAIN}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=https
+      - N8N_EDITOR_BASE_URL=https://${DOMAIN}
+      - WEBHOOK_URL=https://${DOMAIN}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - GENERIC_TIMEZONE=${TIMEZONE:-Europe/Madrid}
+      - N8N_SECURE_COOKIE=true
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - DIGEST_EMAIL=${DIGEST_EMAIL}
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:

@@ -1,0 +1,90 @@
+{
+  "name": "Error workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        -48
+      ],
+      "id": "ca41d55f-9fbe-47a6-9631-241c6974c606",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "chatId": "{{ $json.chatId }}",
+        "text": "=⚠️ Fallo en workflow  Workflow: {{ $json.workflow.name }} Nodo: {{ $json.execution.lastNodeExecuted }} Error: {{ $json.execution.error.message }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        -48
+      ],
+      "id": "75578214-2771-4e1a-96bc-88c3cc6e2b69",
+      "name": "Send a text message",
+      "webhookId": "8a070533-c55b-4c7f-9459-4edaccf27e5d",
+      "credentials": {
+        "telegramApi": {
+          "id": "QUIAtAqSYEYgwzZS",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nreturn [{\n  json: {\n    chatId: $env.TELEGRAM_CHAT_ID,\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        -48
+      ],
+      "id": "94c13524-fa1b-46ad-9e80-e4e350568a55",
+      "name": "Preparar telegram"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Preparar telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar telegram": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "d383ddd0-5953-4568-b210-e2b0118ddfd5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c2b92d34b4f733003479ec5865d6a49c1a63ca82a4bbcdb26c525e86e114b32b"
+  },
+  "nodeGroups": [],
+  "id": "zXEtJeOf4Ga8a1xB",
+  "tags": []
+}

@@ -1,0 +1,13 @@
+# Credenciales — NUNCA subir a GitHub
+.env
+*.env
+!.env.example
+
+# Datos de n8n
+n8n_data/
+.n8n/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

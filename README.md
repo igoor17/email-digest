@@ -48,9 +48,9 @@ Los correos urgentes se destacan visualmente y los recuperados de spam llevan et
 14 nodos encadenados en n8n:
 
 ```
-┌──────────────────┐
-│ Schedule Trigger │  Cada 5 horas
-└────────┬─────────┘
+┌────────────────────┐
+│ Trigger programado │  Cada 5 horas
+└────────┬───────────┘
          │
 ┌────────▼─────────┐
 │  Calcular fecha  │  Code · construye la query de Gmail

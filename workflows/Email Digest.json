@@ -3,27 +3,6 @@
   "nodes": [
     {
       "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "hours",
-              "hoursInterval": 5,
-              "triggerAtMinute": null
-            }
-          ]
-        }
-      },
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        -480,
-        -32
-      ],
-      "id": "846a8e24-2526-44af-b57f-c1418aa5afb6",
-      "name": "Trigger diario"
-    },
-    {
-      "parameters": {
         "jsCode": "return [{\n  json: {\n    queryInbox: 'newer_than:5h -subject:\"Digest\" -in:sent',\n    fechaDisplay: new Date().toLocaleDateString('es-ES', {\n      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',\n      hour: '2-digit', minute: '2-digit'\n    })\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
@@ -171,8 +150,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        1136,
-        -32
+        -368,
+        304
       ],
       "id": "b6c40515-2190-4d22-9f7d-92551c23f8b7",
       "name": "¿Hay importantes?"
@@ -184,8 +163,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1344,
-        -128
+        -160,
+        208
       ],
       "id": "22672ffc-e418-4051-845a-524a21e114ef",
       "name": "Preparar digest"
@@ -216,8 +195,8 @@
       "type": "@n8n/n8n-nodes-langchain.openAi",
       "typeVersion": 2.3,
       "position": [
-        1552,
-        -128
+        48,
+        208
       ],
       "id": "09bdc488-bdc6-4fe1-a6d6-948ee5e366ec",
       "name": "Generar digest",
@@ -236,8 +215,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1904,
-        -128
+        400,
+        208
       ],
       "id": "101db8e7-1f74-4c9f-ad8a-e669c7a27d67",
       "name": "Extraer HTML"
@@ -249,8 +228,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2096,
-        96
+        592,
+        432
       ],
       "id": "02e3cb6e-86d8-441e-adf1-0da697b15e2a",
       "name": "Preparar telegram"
@@ -266,8 +245,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2320,
-        96
+        816,
+        432
       ],
       "id": "8c8db981-d106-4189-aa02-5faa7317e875",
       "name": "Enviar Telegram",
@@ -289,8 +268,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        2176,
-        -112
+        672,
+        224
       ],
       "id": "91dfa841-0e91-4554-8e9d-cff6b23bcad5",
       "name": "Enviar email",
@@ -301,21 +280,31 @@
           "name": "Gmail account"
         }
       }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 5,
+              "triggerAtMinute": null
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -480,
+        -32
+      ],
+      "id": "846a8e24-2526-44af-b57f-c1418aa5afb6",
+      "name": "Trigger programado"
     }
   ],
   "pinData": {},
   "connections": {
-    "Trigger diario": {
-      "main": [
-        [
-          {
-            "node": "Calcular fecha",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Calcular fecha": {
       "main": [
         [
@@ -441,6 +430,17 @@
           }
         ]
       ]
+    },
+    "Trigger programado": {
+      "main": [
+        [
+          {
+            "node": "Calcular fecha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -452,7 +452,7 @@
     "errorWorkflow": "zXEtJeOf4Ga8a1xB",
     "callerPolicy": "workflowsFromSameOwner"
   },
-  "versionId": "95cc5759-f676-4e8b-b914-32447af20590",
+  "versionId": "354efe02-be71-4ffc-8a95-d5db9f363b65",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "c2b92d34b4f733003479ec5865d6a49c1a63ca82a4bbcdb26c525e86e114b32b"
